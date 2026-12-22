@@ -20,6 +20,26 @@ class MediaReaderTest extends TestCase
         $this->assertEquals('images', $mediaReader->getUploadDir());
     }
 
+    public function testMediaReaderThrowExceptionForIdentifier()
+    {
+        $entity = new BadDummyEntity();
+        $mediaReader = new MediaReader();
+
+        $this->expectException(\ArgumentCountError::class);
+
+        $mediaReader->handle(get_class($entity), 'file');
+    }
+
+    public function testMediaReaderThrowExceptionForUploadDir()
+    {
+        $entity = new BadDummyEntity();
+        $mediaReader = new MediaReader();
+
+        $this->expectException(\ArgumentCountError::class);
+
+        $mediaReader->handle(get_class($entity), 'video');
+    }
+
     public function testMediaReaderThrowExceptionWithoutAttribute()
     {
         $entity = new BadDummyEntity();
@@ -28,6 +48,6 @@ class MediaReaderTest extends TestCase
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Attribute Vlabs\Media not found');
 
-        $mediaReader->handle(get_class($entity), 'file');
+        $mediaReader->handle(get_class($entity), 'document');
     }
 }

@@ -2,8 +2,6 @@
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Vlabs\MediaBundle\Annotation\CdnReader as AnnotationCdnReader;
-use Vlabs\MediaBundle\Annotation\MediaReader as AnnotationMediaReader;
 use Vlabs\MediaBundle\Attribute\CdnReader as AttributeCdnReader;
 use Vlabs\MediaBundle\Attribute\MediaReader as AttributeMediaReader;
 use Vlabs\MediaBundle\EventListener\UploaderListener;
@@ -28,14 +26,12 @@ return static function (ContainerConfigurator $container): void
     $parameters->set('vlabs_media.listener.uploader.class', UploaderListener::class);
     $parameters->set('vlabs_media.handler_factory.class', HandlerFactory::class);
     $parameters->set('vlabs_media.handler.local_file_system.class', LocalFileSystemHandler::class);
-    $parameters->set('vlabs_media.annotation.media_reader.class', AnnotationMediaReader::class);
     $parameters->set('vlabs_media.attribute.media_reader.class', AttributeMediaReader::class);
     $parameters->set('vlabs_media.handler.manager.class', HandlerManager::class);
     $parameters->set('vlabs_media.handler.abstract_handler.mail_manager.class', AbstractHandler::class);
     $parameters->set('vlabs_media_twig_extension.class', TwigExtension::class);
     $parameters->set('vlabs_media.type.del_file.class', DelFileType::class);
     $parameters->set('vlabs_media.handler.gaufrette.class', GaufretteHandler::class);
-    $parameters->set('vlabs_media.annotation.cdn_reader.class', AnnotationCdnReader::class);
     $parameters->set('vlabs_media.attribute.cdn_reader.class', AttributeCdnReader::class);
     $parameters->set('vlabs_media.filter_chain.class', FilterChain::class);
     $parameters->set('vlabs_media.filter.abstract_filter.class', AbstractFilter::class);
@@ -45,11 +41,6 @@ return static function (ContainerConfigurator $container): void
     $services = $container->services();
 
     $services->set('vlabs_media.namer', '%vlabs_media.namer.class%');
-
-    $services->set('vlabs_media.annotation.media_reader', '%vlabs_media.annotation.media_reader.class%');
-
-    $services->set('vlabs_media.annotation.cdn_reader', '%vlabs_media.annotation.cdn_reader.class%')
-        ->args([service('vlabs_media.adapter')]);
 
     $services->set('vlabs_media.attribute.media_reader', '%vlabs_media.attribute.media_reader.class%');
 

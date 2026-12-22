@@ -113,10 +113,9 @@ class HandlerManagerTest extends TestCase
     /**
      * @dataProvider handlersBag
      */
-    public function testHandlerCreationFailsWithoutAttribute($handlerId, $handlerClass)
+    public function testHandlerCreationFailsWithoutIdentifier($handlerId, $handlerClass)
     {
-        $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Attribute Vlabs\Media not found');
+        $this->expectException(\ArgumentCountError::class);
 
         $config = $this->getConfigDatas($handlerId);
         $factory = $this->getFactoryMock($handlerId);
