@@ -36,10 +36,10 @@ class MediaReader
         {
             throw new \Exception("Multiple Vlabs\Media attributes found on property {$property->getName()} of class $class");
         }
-        $media_arguments = $media[0]->getArguments();
+        $media_instance = $media[0]->newInstance();
 
-        $this->identifier = $media_arguments['identifier'];
-        $this->uploadDir = $media_arguments['upload_dir'];
+        $this->identifier = $media_instance->getIdentifier();
+        $this->uploadDir = $media_instance->getUploadDir();
 
         $this->metadatas[$class][$property->getName()]['identifier'] = $this->identifier;
         $this->metadatas[$class][$property->getName()]['uploadDir'] = $this->uploadDir;
