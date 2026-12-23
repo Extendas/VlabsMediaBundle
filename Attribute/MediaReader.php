@@ -9,9 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Vlabs\MediaBundle\Annotation;
-
-use Doctrine\Common\Annotations\AnnotationReader;
+namespace Vlabs\MediaBundle\Attribute;
 
 /**
 * Read values and store metadatas for the Media annotation
@@ -20,28 +18,28 @@ use Doctrine\Common\Annotations\AnnotationReader;
 */
 class MediaReader
 {
-    private $annotationClass = 'Vlabs\MediaBundle\Annotation\Vlabs\Media';
+    private string $attributeClass = 'Vlabs\MediaBundle\Attribute\Vlabs\Media';
 
     private $identifier;
     private $uploadDir;
-    private $metadatas = array();
+    private $metadatas = [];
 
-    /**
-     * Read values from Vlabs\Media annotation
-     * Store all readed values into metadata property
-     *
-     * @param string              $class
-     * @param \ReflectionProperty $property
-     */
-    public function handle($class, $property)
+    public function handle(string $class, string $property)
     {
-        $reader = new AnnotationReader();
         $property = new \ReflectionProperty($class, $property);
+        $media = $property->getAttributes($this->attributeClass);
+        if (!$media)
+        {
+            throw new \Exception("Attribute Vlabs\Media not found on property {$property->getName()} of class $class");
+        }
+        if (\count($media) > 1)
+        {
+            throw new \Exception("Multiple Vlabs\Media attributes found on property {$property->getName()} of class $class");
+        }
+        $media_instance = $media[0]->newInstance();
 
-        $media = $reader->getPropertyAnnotation($property, $this->annotationClass);
-
-        $this->identifier = $media->getIdentifier();
-        $this->uploadDir = $media->getUploadDir();
+        $this->identifier = $media_instance->getIdentifier();
+        $this->uploadDir = $media_instance->getUploadDir();
 
         $this->metadatas[$class][$property->getName()]['identifier'] = $this->identifier;
         $this->metadatas[$class][$property->getName()]['uploadDir'] = $this->uploadDir;
